@@ -5,7 +5,6 @@ import { validateOrder } from "../logic/validation";
 import type { OrderFormInput, OrderFormValidation } from "../orderTypes";
 import { updateBadge } from "./catalog";
 
-// Её валидатор принимает asap или ЧЧ:ММ — слоты даём именно в таком виде
 const TIME_OPTIONS = [
   { value: "asap", label: "Как можно скорее" },
   { value: "12:00", label: "12:00" },
@@ -41,7 +40,6 @@ const dishWord = (count: number): string => {
   return "блюд";
 };
 
-// Ошибка поля: status false → текст error, иначе undefined
 const fieldError = (field: keyof OrderFormInput): string | undefined => {
   const result = validation?.[field];
   return result && !result.status ? result.error : undefined;
@@ -50,7 +48,6 @@ const fieldError = (field: keyof OrderFormInput): string | undefined => {
 const hasErrors = (): boolean =>
   validation !== null && Object.values(validation).some((r) => !r.status);
 
-// Нормализованные данные из её валидатора (телефон 7…, email lowercase)
 const normalizedForm = (v: OrderFormValidation): OrderFormInput => ({
   name: v.name.data ?? form.name,
   phone: v.phone.data ?? form.phone,
@@ -161,9 +158,11 @@ export function mountCheckout(): void {
   validation = null;
   render();
 
-  const formEl = document.querySelector<HTMLFormElement>("#order-form");
-  formEl?.addEventListener("submit", (event) => {
+  const root = document.querySelector<HTMLElement>("#checkout-root");
+
+  root?.addEventListener("submit", (event) => {
     event.preventDefault();
+    const formEl = event.target as HTMLFormElement;
     const data = new FormData(formEl);
     form = {
       name: String(data.get("name") ?? ""),
