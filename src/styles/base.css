@@ -3,7 +3,6 @@
 *::after {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
   font-family: var(--font-main);
@@ -11,6 +10,9 @@ body {
   line-height: 1.5;
   color: var(--color-text);
   background: var(--color-bg);
+}
+[hidden] {
+  display: none !important;
 }
 
 h1,
