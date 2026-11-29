@@ -97,6 +97,28 @@ function render(): void {
   updateBadge();
 }
 
+// Состояние промокода показываем сразу, в том числе при загрузке сохранённого
+function renderPromoMessage(): void {
+  const message = document.querySelector<HTMLElement>("#promo-msg");
+  if (!message) return;
+
+  if (promo.trim() === "") {
+    message.hidden = true;
+    message.textContent = "";
+    message.className = "promo__msg";
+    return;
+  }
+
+  message.hidden = false;
+  if (isPromoValid()) {
+    message.textContent = "Промокод применён: скидка 10%";
+    message.className = "promo__msg promo__msg--ok";
+  } else {
+    message.textContent = "Такого промокода нет. Попробуйте SALE10";
+    message.className = "promo__msg promo__msg--err";
+  }
+}
+
 export function renderCart(): string {
   return `
     <section class="cart">
@@ -114,10 +136,11 @@ export function renderCart(): string {
           <form class="promo" id="promo-form">
             <label class="field field--grow">
               <input class="field__control" id="promo-input" type="text"
-                placeholder="Промокод" value="${promo}" aria-label="Промокод" />
+                placeholder="Промокод, например SALE10" value="${promo}" aria-label="Промокод" />
             </label>
             <button class="btn btn--primary promo__btn" type="submit">Применить</button>
           </form>
+          <p class="promo__hint">Промокод SALE10 даёт скидку 10%</p>
           <p class="promo__msg" id="promo-msg" hidden></p>
           <div class="cart-summary" id="cart-summary"></div>
         </div>
@@ -129,30 +152,17 @@ export function mountCart(): void {
   cart = loadCart();
   promo = getItem<string>("promo") ?? "";
   render();
+  renderPromoMessage();
 
   const list = document.querySelector<HTMLElement>("#cart-list");
   const form = document.querySelector<HTMLFormElement>("#promo-form");
   const input = document.querySelector<HTMLInputElement>("#promo-input");
-  const message = document.querySelector<HTMLElement>("#promo-msg");
 
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     promo = input?.value ?? "";
     setItem("promo", promo);
-
-    if (message) {
-      if (promo.trim() === "") {
-        message.hidden = true;
-      } else if (isPromoValid()) {
-        message.hidden = false;
-        message.textContent = "Промокод применён: скидка 10%";
-        message.className = "promo__msg promo__msg--ok";
-      } else {
-        message.hidden = false;
-        message.textContent = "Такого промокода нет. Попробуйте SALE10";
-        message.className = "promo__msg promo__msg--err";
-      }
-    }
+    renderPromoMessage();
     render();
   });
 

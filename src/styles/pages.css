@@ -266,8 +266,6 @@
     flex: 1;
   }
 }
-
-/* ---------- каталог: по макету Figma, мобайл 375 ---------- */
 .catalog {
   display: flex;
   flex-direction: column;
@@ -778,4 +776,9 @@
     grid-template-columns: 72px 1fr auto auto auto;
     grid-template-areas: "photo info stepper sum remove";
   }
+}
+.promo__hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-muted);
 }

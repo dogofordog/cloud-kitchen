@@ -1,5 +1,5 @@
 import productsData from "../data/products.json";
-import type { Product } from "../productTypes";
+import type { CategoryName, Product } from "../productTypes";
 import {
   DEFAULT_FILTERS,
   filterProducts,
@@ -16,7 +16,7 @@ import {
 import { loadCart, saveCart } from "../logic/storage";
 const catalog = productsData as Product[];
 
-const CATEGORY_EMOJI: Record<string, string> = {
+const CATEGORY_EMOJI: Record<CategoryName, string> = {
   Завтраки: "🍳",
   Обеды: "🥗",
   Ужины: "🍲",
@@ -24,7 +24,7 @@ const CATEGORY_EMOJI: Record<string, string> = {
   Десерты: "🍰",
 };
 
-const CATEGORY_SLUG: Record<string, string> = {
+const CATEGORY_SLUG: Record<CategoryName, string> = {
   Завтраки: "breakfast",
   Обеды: "lunch",
   Ужины: "dinner",
