@@ -2,17 +2,20 @@ import { initReveal } from "./reveal";
 import { renderAbout } from "./pages/about";
 import { renderCatalog, mountCatalog } from "./pages/catalog";
 import { renderCart, mountCart } from "./pages/cart";
+import { renderCheckout, mountCheckout } from "./pages/checkout";
 
 type Route = () => string;
 const routes: Record<string, Route> = {
   "#/about": renderAbout,
   "#/catalog": renderCatalog,
   "#/cart": renderCart,
+  "#/checkout": renderCheckout,
 };
 
 const mounts: Record<string, () => void> = {
   "#/catalog": mountCatalog,
   "#/cart": mountCart,
+  "#/checkout": mountCheckout,
 };
 
 const renderStub: Route = () =>
