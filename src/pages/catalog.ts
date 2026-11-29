@@ -36,14 +36,12 @@ const assetUrl = (path: string): string => `${import.meta.env.BASE_URL}${path}`;
 const photoCandidates = (product: Product): string[] => {
   const base = product.image.replace(/\.[^.]+$/, "");
   return [
-    ...new Set([
-      assetUrl(`images/${product.image}`),
-      assetUrl(`images/${base}.jpg`),
-      assetUrl(`images/${base}.webp`),
-      assetUrl(
-        `images/categories/${CATEGORY_SLUG[product.category] ?? "lunch"}.jpg`,
-      ),
-    ]),
+    assetUrl(`images/${base}.jpg`),
+    assetUrl(`images/${base}.png`),
+    assetUrl(`images/${base}.webp`),
+    assetUrl(
+      `images/categories/${CATEGORY_SLUG[product.category] ?? "lunch"}.jpg`,
+    ),
   ];
 };
 
@@ -56,7 +54,6 @@ const categories: string[] = [
   ...Array.from(new Set(catalog.map((product) => product.category))),
 ];
 
-// В данных КБЖУ на 100 г — переводим на порцию
 const perPortion = (value: number, weight: number): number =>
   Math.round((value * weight) / 100);
 
@@ -129,7 +126,6 @@ function cardHtml(product: Product): string {
     </article>`;
 }
 
-// Перерисовываем только сетку: фокус в полях фильтров не теряется
 function renderGrid(): void {
   const filtered = filterProducts(catalog, filters);
   const visible = getVisibleItems(filtered, visibleCount);
@@ -147,7 +143,6 @@ function renderGrid(): void {
   more.hidden = next === 0;
   more.textContent = `Показать ещё ${next} ${dishWord(next)}`;
 
-  // Фото не загрузилось — пробуем следующий вариант, в конце убираем img (останется эмодзи)
   grid.querySelectorAll<HTMLImageElement>(".card__photo").forEach((img) => {
     img.addEventListener("error", () => {
       const list = (img.dataset.fallbacks ?? "").split("|").filter(Boolean);
@@ -282,7 +277,6 @@ export function mountCatalog(): void {
     renderGrid();
   });
 
-  // Делегирование: один слушатель на все кнопки всех карточек
   grid?.addEventListener("click", (event) => {
     const actionEl = (event.target as HTMLElement).closest<HTMLElement>(
       "[data-action]",
